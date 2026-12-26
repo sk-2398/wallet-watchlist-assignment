@@ -35,6 +35,10 @@ button {
   cursor: pointer;
 }
 
+#message.error {
+  color: #b42318;
+}
+
 .filters {
   display: flex;
   gap: 8px;

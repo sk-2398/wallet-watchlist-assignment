@@ -13,22 +13,19 @@ const types = {
 };
 
 function toNumber(value) {
-  if (value == null || value === "") {
-    return 0;
-    // PROBLEM 2
+  if (value == null || (typeof value === "string" && value.trim() === "")) {
+    return null;
   }
   const n = Number(value);
-  return Number.isNaN(n) ? 0 : n;
+  return Number.isFinite(n) ? n : null;
 }
 
 function handle(action, payload) {
   payload = payload || {};
 
   if (action === "add") {
-    const caller = payload.caller || "ops";
-    // PROBLEM 1
     return registry.addHolder(
-      caller,
+      payload.caller,
       payload.holder,
       toNumber(payload.allocation ?? 100),
       payload.label || "",
@@ -38,28 +35,25 @@ function handle(action, payload) {
 
   if (action === "issue") {
     return registry.issue(toNumber(payload.amount));
-    // PROBLEM 2
   }
 
   if (action === "redeem") {
-    try {
-      // PROBLEM 2
-      return registry.redeem(payload.holder, toNumber(payload.amount));
-    } catch (error) {
-      return { ok: false, error: String(error) };
-    }
+    return registry.redeem(payload.holder, toNumber(payload.amount));
   }
 
   if (action === "remaining") {
     return registry.remaining(payload.holder);
-    // PROBLEM 3
+  }
+
+  if (action === "pool") {
+    return registry.pool;
   }
 
   if (action === "list") {
     return registry.getHolders();
   }
 
-  return null;
+  return { ok: false, error: "Unknown action" };
 }
 
 function send(res, status, body, type) {

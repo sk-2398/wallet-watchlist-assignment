@@ -12,8 +12,7 @@
 
       <section>
         <h2>Issuer</h2>
-        <input id="issuer" type="text" />
-        <button type="button" id="save-issuer">Save session</button>
+        <input id="issuer" type="text" readonly aria-label="Issuer" />
       </section>
 
       <section>
@@ -33,6 +32,7 @@
         <p id="pool">0</p>
         <input id="issue-amount" type="text" placeholder="Issue amount" />
         <button type="button" id="issue">Issue</button>
+        <p id="message" role="status" aria-live="polite"></p>
       </section>
 
       <section>
@@ -44,6 +44,8 @@
 
       <section>
         <h2>Holders</h2>
+        <input id="redeem-amount" type="number" min="0.01" step="any" value="10" aria-label="Redeem amount" />
+        <p>Enter a redeem amount, then select a holder.</p>
         <div class="filters">
           <button type="button" data-filter="all">All</button>
           <button type="button" data-filter="eligible">Eligible</button>
